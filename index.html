@@ -78,12 +78,20 @@ function draw(){
   if(live){st.className="st ok";st.textContent="✅ Jonli MB kursi"+(when?" · "+when:"")}
   else{st.className="st";st.textContent="⚠️ Jonli kurs yuklanmadi – taxminiy/oxirgi saqlangan kurs"+(when?" ("+when+")":"")+" ko‘rsatilmoqda."}
 }
+function ds(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function pd(t){var a=(t||"").split(".");return a.length==3?new Date(a[2],a[1]-1,a[0]).getTime():0}
+function getJ(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
 function load(){
-  $("st").textContent="Yangilanmoqda…";
-  fetch(CBU).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  $("st").textContent="Yangilanmoqda...";
+  var t=new Date();t.setDate(t.getDate()+1);
+  var next=CBU.replace("json/","json/all/"+ds(t)+"/");
+  Promise.all([getJ(CBU),getJ(next)]).then(function(r){
+    var best=null;
+    r.forEach(function(j){if(j&&j.length&&(!best||pd(j[0].Date)>pd(best[0].Date)))best=j});
+    if(!best)throw 0;
     var save={};
-    j.forEach(function(x){
-      C.forEach(function(c){if(c.k===x.Ccy){c.r=parseFloat(x.Rate);c.nom=parseFloat(x.Nominal)||1;c.d=parseFloat(x.Diff);when=x.Date;save[c.k]={r:c.r/c.nom*c.nom,d:c.d}}})
+    best.forEach(function(x){
+      C.forEach(function(c){if(c.k===x.Ccy){c.r=parseFloat(x.Rate);c.nom=parseFloat(x.Nominal)||1;c.d=parseFloat(x.Diff);when=x.Date;save[c.k]={r:c.r,d:c.d}}})
     });
     save._w=when;live=true;
     try{localStorage.setItem("cbu",JSON.stringify(save))}catch(e){}
