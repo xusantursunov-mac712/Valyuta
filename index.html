@@ -17,8 +17,8 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-appl
 h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
 .st{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--warnbg);color:var(--warn);margin-bottom:12px}
 .st.ok{background:rgba(10,125,90,.12);color:var(--ac)}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:4px}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 4px;border-radius:14px;font-size:13px;font-weight:600;min-width:0;flex:0 0 calc((100% - 24px)/4)}.tab .fl{font-size:26px;line-height:1}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-bottom:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:4px 2px;border-radius:10px;font-size:10px;font-weight:600;min-width:0;flex:0 0 calc((100% - 18px)/4)}.tab .fl{font-size:11px;line-height:1}
 .tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:10px}
 .rate{font-size:22px;font-weight:700}.chg{font-size:13px;margin-left:6px}.up{color:#d13b3b}.dn{color:var(--ac)}
@@ -26,8 +26,8 @@ h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-b
 input{flex:1;min-width:0;font-size:18px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
 button.sw{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:0 12px;font-size:18px}
 .res{font-size:20px;font-weight:700;margin-top:10px;color:var(--ac)}
-.p{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);font-size:13px}
-.b{width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:15px}
+.p{display:inline-block;margin:4px 6px 0 0;padding:3px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);font-size:12px}
+.b{width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:15px}
 .mut{color:var(--mut);font-size:12px;margin-top:10px}
 </style>
 </head>
@@ -43,8 +43,8 @@ button.sw{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border
   <div class="row"><input id="am" type="number" inputmode="decimal" value="1"><button class="sw" id="sw" title="Almashtirish">⇅</button></div>
   <div class="res" id="rs"></div>
 </div>
-<div class="c"><b>Chegara postlari</b><div id="ps" style="margin-top:6px"></div></div>
 <button class="b" id="rf">🔄 Kursni yangilash</button>
+<div class="c"><b>Chegara postlari</b><div id="ps" style="margin-top:6px"></div></div>
 </div>
 <script>
 var CBU="https://cbu.uz/oz/arkhiv-kursov-valyut/json/";
